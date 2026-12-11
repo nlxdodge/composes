@@ -9,10 +9,10 @@ services:
     environment:
       - ARCANE_APP_URL=https://arcane.gerbenveenhof.nl
       - ARCANE_ENCRYPTION_KEY=${ENCRYPTION_KEY}
-      - LOG_LEVEL=info
-      - LOG_JSON=false
-      - OIDC_ENABLED=false
-      - DATABASE_URL=file:data/arcane.db?_pragma=journal_mode(WAL)&_pragma=busy_timeout(2500)&_txlock=immediate
+      - ARCANE_LOG_LEVEL=info
+      - ARCANE_LOG_JSON=false
+      - ARCANE_OIDC_ENABLED=false
+      - ARCANE_DATABASE_URL=file:data/arcane.db?_pragma=journal_mode(WAL)&_pragma=busy_timeout(2500)&_txlock=immediate
     labels:
       - "traefik.http.routers.arcane.rule=Host(`arcane.gerbenveenhof.nl`)"
       - "traefik.http.services.arcane.loadbalancer.server.port=3552"
