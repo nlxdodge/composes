@@ -1,15 +1,14 @@
 services:
   arcane:
-    image: ghcr.io/getarcaneapp/arcane:latest
+    image: ghcr.io/getarcaneapp/manager:v3
     container_name: arcane
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - arcane-data:/app/data
     environment:
-      - APP_URL=https://arcane.gerbenveenhof.nl
-      - ENCRYPTION_KEY=${ENCRYPTION_KEY}
-      - JWT_SECRET=${JWT_SECRET}
+      - ARCANE_APP_URL=https://arcane.gerbenveenhof.nl
+      - ARCANE_ENCRYPTION_KEY=${ENCRYPTION_KEY}
       - LOG_LEVEL=info
       - LOG_JSON=false
       - OIDC_ENABLED=false
